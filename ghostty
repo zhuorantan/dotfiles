@@ -11,7 +11,7 @@ confirm-close-surface = false
 
 term = "xterm-256color"
 
-theme = Catppuccin Macchiato
+theme = GitHub Dark Default
 
 background-opacity = 0.9
 background-blur = macos-glass-regular

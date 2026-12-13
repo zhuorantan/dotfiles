@@ -6,12 +6,7 @@
 emulate -L zsh
 
 PANE_PATH=${1:-}
-TEXT_BG=${2:-default}
-CRUST=${3:-black}
-FOREGROUND=${4:-white}
-GREEN=${5:-green}
-BLUE=${6:-blue}
-YELLOW=${7:-yellow}
+TEXT_BG=${2:-terminal}
 
 [[ -n $PANE_PATH ]] || exit 0
 
@@ -46,8 +41,9 @@ fi
 # literal one, keeping unusual but valid branch names from becoming formats.
 BRANCH=${BRANCH//\#/\#\#}
 
-print -n -r -- "#[fg=$GREEN,bg=default]#[fg=$CRUST,bg=$GREEN] #[fg=$FOREGROUND,bg=$TEXT_BG] $BRANCH"
-(( AHEAD > 0 )) && print -n -r -- " #[fg=$GREEN,bg=$TEXT_BG]↑$AHEAD"
-(( BEHIND > 0 )) && print -n -r -- " #[fg=$BLUE,bg=$TEXT_BG]↓$BEHIND"
-(( CHANGED > 0 )) && print -n -r -- " #[fg=$YELLOW,bg=$TEXT_BG]±$CHANGED"
-print -n -r -- "#[fg=$TEXT_BG,bg=$TEXT_BG] "
+print -n -r -- "#[default,fg=green]#[reverse] #[default,bg=$TEXT_BG] $BRANCH"
+(( AHEAD > 0 )) && print -n -r -- " #[fg=green]↑$AHEAD"
+(( BEHIND > 0 )) && print -n -r -- " #[fg=blue]↓$BEHIND"
+(( CHANGED > 0 )) && print -n -r -- " #[fg=yellow]±$CHANGED"
+# Keep the module background under the next segment's rounded edge.
+print -n -r -- " "

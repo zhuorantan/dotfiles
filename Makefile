@@ -1,4 +1,4 @@
-.PHONY: default brew ohmyzsh link tmux clean
+.PHONY: default brew ohmyzsh link clean
 
 LAZYGIT_CONFIG_DIR := $(shell lazygit --print-config-dir 2>/dev/null)
 
@@ -7,7 +7,7 @@ LAZYGIT_CONFIG_DIR := $(shell lazygit --print-config-dir 2>/dev/null)
 CODEX := $(shell command -v codex 2>/dev/null)
 CLAUDE := $(shell command -v claude 2>/dev/null)
 
-default: link tmux
+default: link
 
 brew:
 	curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | bash
@@ -55,11 +55,6 @@ ifeq ($(shell uname -s), Darwin)
 endif
 	@if [ -f private/Makefile ]; then $(MAKE) -C private link; fi
 
-tmux:
-	mkdir -p $(HOME)/.config/tmux/plugins/catppuccin
-	rm -rf $(HOME)/.config/tmux/plugins/catppuccin/tmux
-	git clone -b v2.3.0 https://github.com/catppuccin/tmux.git $(HOME)/.config/tmux/plugins/catppuccin/tmux
-
 clean:
 	rm -f $(HOME)/.zshrc
 	rm -f $(HOME)/.zshenv
@@ -75,7 +70,6 @@ clean:
 	rm -f $(HOME)/.local/bin/wt
 	rm -f $(HOME)/.codex/bin/agent-notify
 	rm -f $(HOME)/.claude/bin/agent-notify
-	rm -rf $(HOME)/.config/tmux
 	@if [ -n "$(LAZYGIT_CONFIG_DIR)" ]; then rm -f "$(LAZYGIT_CONFIG_DIR)/config.yml"; fi
 	rm -rf $(HOME)/.config/ghostty
 	rm -rf $(HOME)/.hammerspoon
